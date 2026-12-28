@@ -129,6 +129,11 @@ html[data-theme="light"] .slate{background:linear-gradient(135deg,#565d66,#33383
 .bonslot{height:25px;position:relative}
 .bonslot .bon{left:50%;top:50%;transform:translate(-50%,-50%)}
 @media(max-width:640px){.bonslot{height:21px}.bon.inline{width:18px;height:18px}}
+
+/* dice-roll-animation-v1 */
+@keyframes dieTumble{0%{transform:translateY(0) rotate(0deg) scale(1)}18%{transform:translateY(-16px) rotate(-14deg) scale(1.08)}36%{transform:translateY(2px) rotate(11deg) scale(.96)}54%{transform:translateY(-11px) rotate(16deg) scale(1.05)}72%{transform:translateY(1px) rotate(-8deg) scale(.98)}88%{transform:translateY(-4px) rotate(4deg) scale(1.02)}100%{transform:translateY(0) rotate(0deg) scale(1)}}
+.die.rolling{animation:dieTumble .62s cubic-bezier(.2,.7,.3,1) both;pointer-events:none;will-change:transform}
+@media(prefers-reduced-motion:reduce){.die.rolling{animation:none}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 var COLORS=["yellow","blue","green","orange","purple","white"];
@@ -210,7 +215,7 @@ function beginTurn(){
  G.last="輪到 "+seatName(G.active)+" 擲骰";logG(G.last);scheduleBot();
 }
 function rollAvail(){
- var G=H.G;G.avail.forEach(function(c){G.dice[c]=1+Math.floor(Math.random()*6);});G.stage="pick";
+ var G=H.G;G.avail.forEach(function(c){G.dice[c]=1+Math.floor(Math.random()*6);});G.stage="pick";G.rollId=(G.rollId||0)+1;G.rollColors=G.avail.slice();
  logG(seatName(G.active)+" 擲骰："+G.avail.map(function(c){return CNAME[c]+G.dice[c];}).join(" "));
 }
 function blueSum(){return (H.G.dice.blue||0)+(H.G.dice.white||0);}
@@ -619,7 +624,7 @@ function rulesHtml(){return '<details class="rules"><summary>完整規則</summa
  +'<li><b>白骰</b>：任意色，可劃黃／綠／橘／紫任一區，或當藍骰用藍＋白合計劃藍區。</li>'
  +'<li><b>勝負</b>：五區分數＋狐狸分，最高者勝；同分比單區最高分。</li>'
  +'<li><b>機器人</b>：難度簡單／中等／困難／專家，速度超慢／慢／中／快，只看公開的骰子與計分紙。</li>'
- +'<li><b>網頁版說明</b>：計分紙照截圖橫式版面原創重繪（左上黃、右上藍，下方綠／橘／紫橫列，右側銀盤與骰子，深色石板底）；黃區右下 +1 為對角線獎勵。朋友用房間碼加入、免帳號，房主頁面保持開啟；切背景回前景自動重連同一房間碼，手機凍結頁面時背景連線無法保證。</li>'
+ +'<li><b>網頁版說明</b>：計分紙照實體照片校正獎勵位置與數字，橫式版面原創重繪（左上黃、右上藍，下方綠／橘／紫橫列，右側銀盤與骰子，深色石板底）；黃區右下 +1 為對角線獎勵。朋友用房間碼加入、免帳號，房主頁面保持開啟；切背景回前景自動重連同一房間碼，手機凍結頁面時背景連線無法保證。</li>'
  +'</ul></details>';}
 function homeHtml(){
  return '<div class="hero"><h1>絕頂聰明</h1><p>六顆彩色骰子，選得巧才能連鎖拿獎勵；你不要的小點數骰子會上銀盤，變成別人的機會。2～4 人，朋友用房間碼加入，免帳號。</p></div>'
@@ -719,7 +724,7 @@ function dieHtml(c,onclick,dim){
  var v=H.G.dice[c];
  var bg=(c==="silver")?"linear-gradient(145deg,#e8ecf1,#aab2bd)":CHEX[c];
  var fg=(c==="white"||c==="yellow"||c==="silver")?"#222":"#fff";
- return '<button class="die'+(dim?" dim":"")+'" style="background:'+bg+';color:'+fg+'" title="'+CNAME[c]+"骰"+(v?" "+v+" 點":"")+'" aria-label="'+CNAME[c]+"骰"+(v?" "+v+" 點":"")+'" '
+ return '<button class="die'+(dim?" dim":"")+(C._rolling&&H.G.rollColors&&H.G.rollColors.indexOf(c)>=0?" rolling":"")+'" data-die="'+c+'" style="background:'+bg+';color:'+fg+';animation-delay:'+(COLORS.indexOf(c)*45)+'ms" title="'+CNAME[c]+"骰"+(v?" "+v+" 點":"")+'" aria-label="'+CNAME[c]+"骰"+(v?" "+v+" 點":"")+'" '
   +(onclick?'onclick="'+onclick+'"':"disabled")+">"+(v?diePips(v):"<b>?</b>")+"</button>";}
 function taskPromptHtml(){
  var G=H.G,me=C.mySeat;
@@ -810,7 +815,25 @@ function gameHtml(){
  return h;
 }
 function cycleMark(k){var order=["","✕","？","★"];var cur=C.marks[k]||"";C.marks[k]=order[(order.indexOf(cur)+1)%4];render();}
+
+function startRollAnim(){
+ if(!H||!H.G||!H.G.rollId||H.G.rollId===C._seenRoll)return;
+ C._seenRoll=H.G.rollId;
+ try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;}catch(e){}
+ C._rolling=true;
+ clearInterval(C._rollInt);clearTimeout(C._rollT);
+ C._rollInt=setInterval(function(){
+  document.querySelectorAll(".die.rolling").forEach(function(el){el.innerHTML=diePips(1+Math.floor(Math.random()*6));});
+ },70);
+ C._rollT=setTimeout(function(){
+  clearInterval(C._rollInt);C._rolling=false;
+  document.querySelectorAll(".die.rolling").forEach(function(el){
+   var c=el.getAttribute("data-die");el.classList.remove("rolling");
+   if(H&&H.G&&H.G.dice[c])el.innerHTML=diePips(H.G.dice[c]);});
+ },680);
+}
 function render(){
+ startRollAnim();
  var app=document.getElementById("app");if(!app)return;
  var activeId=document.activeElement&&document.activeElement.id;
  var selStart=null;try{selStart=document.activeElement.selectionStart;}catch(e){}
