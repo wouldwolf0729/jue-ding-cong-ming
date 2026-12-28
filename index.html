@@ -216,7 +216,7 @@ function beginTurn(){
 }
 function rollAvail(){
  var G=H.G;G.avail.forEach(function(c){G.dice[c]=1+Math.floor(Math.random()*6);});G.stage="pick";G.rollId=(G.rollId||0)+1;G.rollColors=G.avail.slice();
- logG(seatName(G.active)+" 擲骰："+G.avail.map(function(c){return CNAME[c]+G.dice[c];}).join(" "));
+ logG(seatName(G.active)+" 擲骰："+sortedDice(G.avail).map(function(c){return CNAME[c]+G.dice[c];}).join(" "));
 }
 function blueSum(){return (H.G.dice.blue||0)+(H.G.dice.white||0);}
 function gainBonus(seat,bonus){
@@ -720,6 +720,8 @@ function diePips(v){
  var h='<span class="pips" aria-hidden="true">';
  for(var i=0;i<9;i++)h+='<span class="pip'+(on.indexOf(i)>=0?"":" off")+'"></span>';
  return h+"</span>";}
+/* dice-sort-asc-v1: rolled dice left smallest, right largest */
+function sortedDice(list){return list.slice().sort(function(a,b){var d=(H.G.dice[a]||0)-(H.G.dice[b]||0);return d||COLORS.indexOf(a)-COLORS.indexOf(b);});}
 function dieHtml(c,onclick,dim){
  var v=H.G.dice[c];
  var bg=(c==="silver")?"linear-gradient(145deg,#e8ecf1,#aab2bd)":CHEX[c];
@@ -766,10 +768,10 @@ function taskPromptHtml(){
  }else if(t.type==="passive"){
   var pool=passivePool(me);
   h='<div class="pt">從銀盤選一顆骰子劃記</div><p class="sub">同一顆可以被多人選。'+(pool===G.kept||pool.some(function(c){return G.platter.indexOf(c)<0;})?"銀盤骰子都用不上，可改選行動玩家保留的骰子。":"")+"</p>"
-   +'<div class="dice-row">'+pool.map(function(c){return dieHtml(c,"doAction({t:'passive',color:'"+c+"'})");}).join("")+"</div>";
+   +'<div class="dice-row">'+sortedDice(pool).map(function(c){return dieHtml(c,"doAction({t:'passive',color:'"+c+"'})");}).join("")+"</div>";
  }else if(t.type==="plus"){
   h='<div class="pt">+1 額外骰（剩 '+sh.plus+'）：再選一顆任意骰子？</div>'
-   +'<div class="dice-row">'+COLORS.filter(function(c){return !(G.plusUsed[me]&&G.plusUsed[me][c]);}).map(function(c){return dieHtml(c,"doAction({t:'plus',color:'"+c+"'})");}).join("")+"</div>"
+   +'<div class="dice-row">'+sortedDice(COLORS.filter(function(c){return !(G.plusUsed[me]&&G.plusUsed[me][c]);})).map(function(c){return dieHtml(c,"doAction({t:'plus',color:'"+c+"'})");}).join("")+"</div>"
    +'<button class="pillbtn" onclick="doAction({t:\'plus\',color:null})">不用，跳過</button>';
  }
  return h;
@@ -798,12 +800,12 @@ function gameHtml(){
   +'<div class="side-tray">'
   +(G.stage==="roll"&&G.active===me?'<button class="primary bigbtn" style="margin:0" onclick="doAction({t:\'roll\'})">🎲 擲骰</button>':"")
   +'<div class="tray-box"><div class="tray-label">可選骰子</div><div class="dice-row">'
-  +(G.stage==="pick"&&G.active===me?G.avail.map(function(c){return dieHtml(c,"doAction({t:'pick',color:'"+c+"'})");}).join("")
-    :G.avail.map(function(c){return dieHtml(c,null);}).join("")||'<span class="sub">—</span>')
+  +(G.stage==="pick"&&G.active===me?sortedDice(G.avail).map(function(c){return dieHtml(c,"doAction({t:'pick',color:'"+c+"'})");}).join("")
+    :sortedDice(G.avail).map(function(c){return dieHtml(c,null);}).join("")||'<span class="sub">—</span>')
   +'</div></div><div class="platter"><div class="tray-label">銀盤</div><div class="dice-row">'
-  +(G.platter.map(function(c){return dieHtml(c,null);}).join("")||'<span class="sub">空</span>')
+  +(sortedDice(G.platter).map(function(c){return dieHtml(c,null);}).join("")||'<span class="sub">空</span>')
   +'</div></div><div class="tray-box"><div class="tray-label">'+esc(seatName(G.active))+' 已選</div><div class="dice-row">'
-  +(G.kept.map(function(c){return dieHtml(c,null);}).join("")||'<span class="sub">—</span>')
+  +(sortedDice(G.kept).map(function(c){return dieHtml(c,null);}).join("")||'<span class="sub">—</span>')
   +"</div></div></div></div></div>";
  h+='<div class="below"><div class="prompt">'+taskPromptHtml()
   +'<div class="log">'+G.log.slice().reverse().map(function(l){return "<div>"+esc(l)+"</div>";}).join("")+"</div></div>"
