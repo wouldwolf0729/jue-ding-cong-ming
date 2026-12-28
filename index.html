@@ -72,52 +72,62 @@ html[data-theme="light"] .result{background:linear-gradient(135deg,#d9c8ff,#ffd3
 .slate{background:linear-gradient(135deg,#3a3f46,#22252a 40%,#31363d 70%,#1c1f24);border:2px solid #4a5058;border-radius:20px;padding:14px;box-shadow:inset 0 0 60px rgba(0,0,0,.55)}
 html[data-theme="light"] .slate{background:linear-gradient(135deg,#565d66,#33383f 40%,#454c55 70%,#2b3037)}
 .sheet-title{color:#fff;font-weight:800;margin-bottom:8px}
-.sheet{display:grid;grid-template-columns:64px 64px 74px 1fr;gap:8px;align-items:start;max-width:760px;margin:0 auto}
-.sheet-right{display:flex;flex-direction:column;gap:8px}
-.scol{border-radius:16px;padding:6px 6px 10px;display:flex;flex-direction:column;gap:5px;border:2px solid}
-.scol.purple{background:linear-gradient(180deg,#3d1470,#2a0d52);border-color:#a06bff;box-shadow:0 0 12px rgba(160,107,255,.65)}
-.scol.orange{background:linear-gradient(180deg,#8a3d08,#5e2905);border-color:#ff9a3d;box-shadow:0 0 12px rgba(255,154,61,.6)}
-.scol.green{background:linear-gradient(180deg,#0e5c2e,#093f1f);border-color:#4be38a;box-shadow:0 0 12px rgba(75,227,138,.55)}
-.scol-head{text-align:center;color:#fff;font-weight:900;font-size:18px;line-height:1.2}
+.board-wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;align-items:start}
+.sheet{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sheet-top{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
 .scell-wrap{position:relative}
-.scell{background:#fff;color:#222;border-radius:9px;min-height:34px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;position:relative;padding:2px}
+.scell{background:#fff;color:#222;border-radius:9px;min-height:40px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;position:relative;padding:2px}
 .scell.filled{background:#fff8dc}
 .xmark{color:#111;font-size:20px}
-.scell .req{color:#1d9e57;font-size:13px}
-.scell .star{position:absolute;right:2px;top:1px;background:#37b56a;color:#fff;border-radius:50%;width:19px;height:19px;font-size:10px;display:flex;align-items:center;justify-content:center}
+.scell .req{color:#1d9e57;font-size:14px}
 .scell .mult{color:#e08a5a}
+.scell .lt{position:absolute;left:3px;color:#b79ae0;font-size:13px}
 .bon{position:absolute;left:-4px;top:50%;transform:translateY(-50%);z-index:2;width:22px;height:22px;border-radius:6px;color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.5)}
-.bon.dark{background:#161616}.bon.fox{background:transparent;border:none;font-size:19px;left:-7px}
-.sgrid{border-radius:16px;padding:10px;display:grid;gap:6px;align-items:center;border:2px solid;position:relative}
-.sgrid.yellow{background:linear-gradient(160deg,#8a6d10,#5e4a08);border-color:#ffd94d;box-shadow:0 0 14px rgba(255,217,77,.55);grid-template-columns:34px repeat(4,1fr)}
-.sgrid.blue{background:linear-gradient(160deg,#144a7d,#0c3257);border-color:#5db2ff;box-shadow:0 0 14px rgba(93,178,255,.55);grid-template-columns:30px repeat(3,1fr) 44px}
-.sgrid .scell{min-height:42px;font-size:18px}
-.sgrid .bon{position:static;transform:none;margin:0 auto;width:26px;height:26px}
-.ystar{background:#ffd94d;color:#5e4a08;font-weight:900;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto}
-.bscale{color:#bfe0ff;font-size:11px;text-align:center}
+.bon.dark{background:#161616}.bon.fox{background:transparent;border:none;font-size:19px}
+.sgrid{border-radius:16px;padding:10px;border:2px solid}
+.sgrid.yellow{background:linear-gradient(160deg,#8a6d10,#5e4a08);border-color:#ffd94d;box-shadow:0 0 14px rgba(255,217,77,.55)}
+.sgrid.blue{background:linear-gradient(160deg,#144a7d,#0c3257);border-color:#5db2ff;box-shadow:0 0 14px rgba(93,178,255,.55)}
+.ygrid,.bgrid{display:grid;grid-template-columns:repeat(4,1fr) 32px;gap:5px;align-items:center}
+.sgrid .scell{min-height:44px;font-size:19px}
+.sgrid .bon{position:static;transform:none;margin:0 auto;width:27px;height:27px}
+.ystar{background:#ffd94d;color:#5e4a08;font-weight:900;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:14px;margin:2px auto 0}
+.bscale-row{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;margin-bottom:7px;text-align:center}
+.bscale-row .bs{display:flex;flex-direction:column;align-items:center;gap:1px}
+.bscale-row .bs b{background:#5db2ff;color:#06283f;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px}
+.bscale-row .bs i{color:#bfe0ff;font-size:11px;font-style:normal}
 .dicepair{font-size:13px!important;background:#dceeff!important}
-.tray{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:14px;align-items:center}
+.srow{border-radius:16px;padding:8px 8px 15px;display:grid;grid-template-columns:36px repeat(11,1fr);gap:5px;align-items:center;border:2px solid}
+.srow.green{background:linear-gradient(90deg,#0e5c2e,#093f1f);border-color:#4be38a;box-shadow:0 0 12px rgba(75,227,138,.55);padding-top:24px}
+.srow.orange{background:linear-gradient(90deg,#8a3d08,#5e2905);border-color:#ff9a3d;box-shadow:0 0 12px rgba(255,154,61,.6)}
+.srow.purple{background:linear-gradient(90deg,#3d1470,#2a0d52);border-color:#a06bff;box-shadow:0 0 12px rgba(160,107,255,.65)}
+.srow-head{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:10px;min-height:40px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
+.srow .scell{min-height:42px}
+.srow .bon{left:50%;top:auto;bottom:-12px;transform:translateX(-50%);width:21px;height:21px;font-size:11px}
+.srow .bon.fox{font-size:18px}
+.green-star{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:#37b56a;color:#fff;border-radius:50%;width:24px;height:24px;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:2}
+.side-tray{display:flex;flex-direction:column;gap:10px}
 .tray-box{background:rgba(0,0,0,.35);border:1px solid #5a626d;border-radius:14px;padding:8px}
-.platter{background:radial-gradient(circle at 50% 40%,#f2f2f2,#b9bec6 65%,#878e99);border-radius:50%;width:190px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 0 24px rgba(0,0,0,.25)}
+.platter{background:radial-gradient(circle at 50% 40%,#f2f2f2,#b9bec6 65%,#878e99);border-radius:50%;width:100%;max-width:230px;height:160px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 0 24px rgba(0,0,0,.25)}
 .platter .tray-label{color:#333}
 .tray-label{color:#d7dde6;font-size:13px;font-weight:800;text-align:center;margin-bottom:5px}
 .dice-row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
 .die{width:52px;height:52px;border-radius:12px;border:2px solid rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:0;box-shadow:0 3px 7px rgba(0,0,0,.4)}
 .die b{font-size:21px;line-height:1}
 .die:disabled{opacity:1}
-@media(max-width:640px){.sheet{grid-template-columns:46px 46px 54px 1fr;gap:5px}.scell{min-height:29px;font-size:13px}.sgrid{padding:6px;gap:4px}.sgrid .scell{min-height:34px;font-size:15px}.ystar{width:26px;height:26px;font-size:11px}.sgrid.yellow{grid-template-columns:27px repeat(4,1fr)}.sgrid.blue{grid-template-columns:24px repeat(3,1fr) 30px}.bon{width:18px;height:18px;font-size:10px}.tray{grid-template-columns:1fr}.platter{margin:0 auto}.die{width:47px;height:47px}}
+@media(max-width:860px){.board-wrap{grid-template-columns:1fr}.side-tray{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.side-tray .bigbtn{grid-column:1/-1}.platter{width:190px;height:130px}}
+@media(max-width:640px){.slate{padding:8px}.sheet{gap:6px}.sheet-top{gap:6px}.sgrid{padding:6px}.ygrid,.bgrid{grid-template-columns:repeat(4,1fr) 23px;gap:3px}.sgrid .scell{min-height:36px;font-size:15px}.sgrid .bon{width:20px;height:20px;font-size:11px}.ystar{width:26px;height:26px;font-size:11px}.bscale-row .bs b{width:19px;height:19px;font-size:9px}.bscale-row .bs i{font-size:9px}.dicepair{font-size:10px!important}.srow{grid-template-columns:22px repeat(11,1fr);gap:3px;padding:6px 6px 13px}.srow.green{padding-top:20px}.srow-head{min-height:34px;font-size:14px;border-radius:7px}.srow .scell{min-height:34px;font-size:12px;border-radius:6px;padding:1px}.scell .req{font-size:11px}.scell .lt{display:none}.xmark{font-size:16px}.srow .bon{width:17px;height:17px;font-size:9px;bottom:-10px}.green-star{width:19px;height:19px;font-size:9px;top:-17px}.side-tray{grid-template-columns:1fr}.platter{width:190px;height:120px}.die{width:47px;height:47px}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 var COLORS=["yellow","blue","green","orange","purple","white"];
 var CNAME={yellow:"黃",blue:"藍",green:"綠",orange:"橘",purple:"紫",white:"白"};
 var CHEX={yellow:"#f5c542",blue:"#2f7fd0",green:"#37b56a",orange:"#f07d1a",purple:"#7b3fd4",white:"#f4f4f4"};
 var PCOLORS=[["玩家1","#f5c542"],["玩家2","#2f7fd0"],["玩家3","#37b56a"],["玩家4","#f07d1a"]];
-var YGRID=[[0,1,2,3],[3,0,1,6],[4,2,0,5],[6,4,5,0]];
+var YGRID=[[3,6,5,0],[2,1,0,5],[1,0,2,4],[0,3,4,6]];
 var YSTAR=[10,14,16,20];
-var YCOLBONUS=["fox","greenX","orange4","blueX"];
-var BGRID=[[9,5,0],[10,6,2],[11,7,3],[12,8,4]];
-var BROWBONUS=["reroll","greenX","purple6","plus"];
-var BCOLBONUS=["fox","yellowX","orange5"];
+var YROWBONUS=["blueX","orange4","greenX","fox"];
+var BGRID=[[0,2,3,4],[5,6,7,8],[9,10,11,12]];
+var BROWBONUS=["orange5","yellowX","fox"];
+var BCOLBONUS=["reroll","greenX","purple6","plus"];
 var BSCORE=[0,1,2,4,7,11,16,22,29,37,46,56];
 var GREENREQ=[1,2,3,4,5,1,2,3,4,5,6];
 var GREENSCORE=[0,1,3,6,10,15,21,28,36,45,55,66];
@@ -131,10 +141,10 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function makeCode(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return s;}
 function newSheet(){return{yellow:YGRID.map(function(r){return r.map(function(v){return v===0;});}),
  blue:BGRID.map(function(r){return r.map(function(v){return v===0;});}),
- green:0,orange:[],purple:[],fox:0,reroll:0,plus:0,yFullBonus:false};}
+ green:0,orange:[],purple:[],fox:0,reroll:0,plus:0,yDiagBonus:false};}
 function sheetScores(sh){
- var y=0;for(var r=0;r<4;r++)if(sh.yellow[r].every(Boolean))y+=YSTAR[r];
- var bc=0;sh.blue.forEach(function(row){row.forEach(function(v,i){if(v&&BGRID[sh.blue.indexOf(row)][i])bc++;});});
+ var y=0;for(var c=0;c<4;c++)if(sh.yellow.every(function(r){return r[c];}))y+=YSTAR[c];
+ var bc=0;for(var br=0;br<3;br++)for(var bcx=0;bcx<4;bcx++)if(BGRID[br][bcx]&&sh.blue[br][bcx])bc++;
  var b=BSCORE[bc],g=GREENSCORE[sh.green];
  var o=sh.orange.reduce(function(a,v,i){return a+v*ORANGEMULT[i];},0);
  var p=sh.purple.reduce(function(a,v){return a+v;},0);
@@ -209,9 +219,9 @@ function applyMark(seat,opt,val){
  var G=H.G,sh=G.sheets[seat],area=opt.area;
  if(area==="yellow"){
   sh.yellow[opt.r][opt.c]=true;
-  if(sh.yellow[opt.r].every(Boolean))logG(seatName(seat)+" 黃區第"+(opt.r+1)+"行完成，星星 "+YSTAR[opt.r]+" 分");
-  if(sh.yellow.every(function(r){return r[opt.c];}))gainBonus(seat,YCOLBONUS[opt.c]);
-  if(!sh.yFullBonus&&sh.yellow.every(function(r){return r.every(Boolean);})){sh.yFullBonus=true;gainBonus(seat,"plus");}
+  if(sh.yellow[opt.r].every(Boolean))gainBonus(seat,YROWBONUS[opt.r]);
+  if(sh.yellow.every(function(r){return r[opt.c];}))logG(seatName(seat)+" 黃區第"+(opt.c+1)+"欄完成，星星 "+YSTAR[opt.c]+" 分");
+  if(!sh.yDiagBonus&&[0,1,2,3].every(function(i){return sh.yellow[i][i];})){sh.yDiagBonus=true;logG(seatName(seat)+" 黃區對角線完成");gainBonus(seat,"plus");}
  }else if(area==="blue"){
   sh.blue[opt.r][opt.c]=true;
   if(BGRID[opt.r].every(function(v,c){return !v||sh.blue[opt.r][c];}))gainBonus(seat,BROWBONUS[opt.r]);
@@ -587,16 +597,16 @@ function rulesHtml(){return '<details class="rules"><summary>完整規則</summa
  +'<li><b>行動玩家</b>：擲六顆骰（黃藍綠橘紫白），選一顆劃記；比選的點數小的骰子放到銀盤，其餘重擲再選，最多選 3 顆。選高點數會把很多骰子送上銀盤。重擲獎勵可重擲當次全部可選骰子。</li>'
  +'<li><b>其他玩家</b>：行動玩家結束後，每位其他玩家從銀盤選一顆劃記，同一顆可被多人選；若銀盤骰子都用不上，可改選行動玩家已選的骰子。</li>'
  +'<li><b>+1 額外骰</b>：回合最後可用，可再選任意一顆骰子劃記（同一回合每顆骰子限用 +1 選一次，可用多個 +1）。</li>'
- +'<li><b>黃區</b>：劃掉與骰子點數相同的格（每點數兩格，選一格）；整行完成得左邊星星分（10／14／16／20），整欄完成得下方獎勵（狐狸／綠✕／橘4／藍✕）。</li>'
+ +'<li><b>黃區</b>：劃掉與骰子點數相同的格（每點數兩格，選一格）；整欄完成得下方星星分（10／14／16／20），整列完成得右邊獎勵（藍✕／橘4／綠✕／狐狸），對角線（3、1、2、6）全劃得 +1。</li>'
  +'<li><b>藍區</b>：劃「藍骰＋白骰」合計（不管兩顆骰子在哪）；整行／整欄完成得旁邊獎勵；計分看劃記數：1→1、2→2、3→4、4→7、5→11、6→16、7→22、8→29、9→37、10→46、11→56。</li>'
- +'<li><b>綠區</b>：由上而下，骰子點數須 ≥ 格子要求（≥1、2、3、4、5、1、2、3、4、5、6）；分數看最後劃到的星星（最高 66）。</li>'
- +'<li><b>橘區</b>：由上而下填點數，第 4、7、9 格 ×2、第 11 格 ×3，全部相加。</li>'
- +'<li><b>紫區</b>：由上而下填點數，必須比上一格大；填了 6 之後下一格可填任意點數，全部相加。</li>'
+ +'<li><b>綠區</b>：由左到右，骰子點數須 ≥ 格子要求（≥1、2、3、4、5、1、2、3、4、5、6）；分數看最後劃到的星星（最高 66）。</li>'
+ +'<li><b>橘區</b>：由左到右填點數，第 4、7、9 格 ×2、第 11 格 ×3，全部相加。</li>'
+ +'<li><b>紫區</b>：由左到右填點數，必須比上一格大；填了 6 之後下一格可填任意點數，全部相加。</li>'
  +'<li><b>獎勵連鎖</b>：格子旁圖示在填到該格時立即獲得：✕ 立刻在該色區劃一格、數字立刻填入橘／紫下一格、↻ 重擲與 +1 可存著用、🦊 狐狸結算時每隻等於你最低分的顏色區（有區 0 分狐狸就 0 分）。獎勵觸發的獎勵也立即執行。</li>'
  +'<li><b>白骰</b>：任意色，可劃黃／綠／橘／紫任一區，或當藍骰用藍＋白合計劃藍區。</li>'
  +'<li><b>勝負</b>：五區分數＋狐狸分，最高者勝；同分比單區最高分。</li>'
  +'<li><b>機器人</b>：難度簡單／中等／困難／專家，速度超慢／慢／中／快，只看公開的骰子與計分紙。</li>'
- +'<li><b>網頁版說明</b>：計分紙照截圖版面原創重繪（紫橘綠直欄、黃藍格、深色石板底）；黃區左下 +1 為黃區全滿獎勵。朋友用房間碼加入、免帳號，房主頁面保持開啟；切背景回前景自動重連同一房間碼，手機凍結頁面時背景連線無法保證。</li>'
+ +'<li><b>網頁版說明</b>：計分紙照截圖橫式版面原創重繪（左上黃、右上藍，下方綠／橘／紫橫列，右側銀盤與骰子，深色石板底）；黃區右下 +1 為對角線獎勵。朋友用房間碼加入、免帳號，房主頁面保持開啟；切背景回前景自動重連同一房間碼，手機凍結頁面時背景連線無法保證。</li>'
  +'</ul></details>';}
 function homeHtml(){
  return '<div class="hero"><h1>絕頂聰明</h1><p>六顆彩色骰子，選得巧才能連鎖拿獎勵；你不要的小點數骰子會上銀盤，變成別人的機會。2～4 人，朋友用房間碼加入，免帳號。</p></div>'
@@ -644,35 +654,39 @@ function bonusIcon(b){
  return '<span class="bon" style="background:'+CHEX[area]+'" title="'+CNAME[area]+" "+num+'">'+num+'</span>';}
 function sheetHtml(seat){
  var G=H.G,sh=G.sheets[seat];
- function col(area,title,bonuses,cells){
-  var h='<div class="scol '+area+'"><div class="scol-head">⬇</div>';
+ function row(area,bonuses,cells){
+  var h='<div class="srow '+area+'"><div class="srow-head">➜</div>';
   cells.forEach(function(cell,i){
-   h+='<div class="scell-wrap">'+(bonuses[i]?bonusIcon(bonuses[i]):"")+cell+'</div>';});
+   h+='<div class="scell-wrap">'+cell+(bonuses[i]?bonusIcon(bonuses[i]):"")+'</div>';});
   return h+"</div>";}
  var purpleCells=[],orangeCells=[],greenCells=[];
  for(var i=0;i<11;i++){
-  purpleCells.push('<div class="scell'+(sh.purple[i]!=null?" filled":"")+'">'+(sh.purple[i]!=null?sh.purple[i]:"")+'</div>');
+  purpleCells.push('<div class="scell'+(sh.purple[i]!=null?" filled":"")+'">'+(i>0?'<span class="lt">&lt;</span>':"")+(sh.purple[i]!=null?sh.purple[i]:"")+'</div>');
   orangeCells.push('<div class="scell'+(sh.orange[i]!=null?" filled":"")+'">'+(sh.orange[i]!=null?sh.orange[i]*ORANGEMULT[i]:(ORANGEMULT[i]>1?'<span class="mult">×'+ORANGEMULT[i]+"</span>":""))+"</div>");
-  greenCells.push('<div class="scell'+(i<sh.green?" filled":"")+'"><span class="req">≥'+GREENREQ[i]+'</span>'+(i<sh.green?'<b class="xmark">✕</b>':"")+'<span class="star">'+GREENSCORE[i+1]+"</span></div>");
+  greenCells.push('<span class="green-star">'+GREENSCORE[i+1]+'</span><div class="scell'+(i<sh.green?" filled":"")+'"><span class="req">≥'+GREENREQ[i]+'</span>'+(i<sh.green?'<b class="xmark">✕</b>':"")+"</div>");
  }
- var y='<div class="sgrid yellow">';
- YGRID.forEach(function(row,ri){
-  y+='<span class="ystar">'+YSTAR[ri]+"</span>";
-  row.forEach(function(v,ci){y+='<div class="scell'+(sh.yellow[ri][ci]?" filled":"")+'">'+(v===0||sh.yellow[ri][ci]?'<b class="xmark">✕</b>':v)+"</div>";});
+ var y='<div class="sgrid yellow"><div class="ygrid">';
+ YGRID.forEach(function(rw,ri){
+  rw.forEach(function(v,ci){y+='<div class="scell'+(sh.yellow[ri][ci]?" filled":"")+'">'+(v===0||sh.yellow[ri][ci]?'<b class="xmark">✕</b>':v)+"</div>";});
+  y+=bonusIcon(YROWBONUS[ri]);
  });
- y+='<span class="bon dark" title="黃區全滿 +1">+1</span>'+YCOLBONUS.map(bonusIcon).join("")+"</div>";
- var b='<div class="sgrid blue">';
- BGRID.forEach(function(row,ri){
+ YSTAR.forEach(function(v){y+='<span class="ystar">'+v+"</span>";});
+ y+='<span class="bon dark" title="黃區對角線 +1">+1</span></div></div>';
+ var b='<div class="sgrid blue"><div class="bscale-row">';
+ for(var bi=1;bi<=11;bi++)b+='<span class="bs"><b>'+BSCORE[bi]+"</b><i>"+bi+"</i></span>";
+ b+='</div><div class="bgrid">';
+ BGRID.forEach(function(rw,ri){
+  rw.forEach(function(v,ci){b+=v?'<div class="scell'+(sh.blue[ri][ci]?" filled":"")+'">'+(sh.blue[ri][ci]?'<b class="xmark">✕</b>':v)+"</div>":'<div class="scell dicepair" title="藍骰＋白骰">🎲+⚪</div>';});
   b+=bonusIcon(BROWBONUS[ri]);
-  row.forEach(function(v,ci){b+=v?'<div class="scell'+(sh.blue[ri][ci]?" filled":"")+'">'+(sh.blue[ri][ci]?'<b class="xmark">✕</b>':v)+"</div>":'<div class="scell dicepair">🎲+⚪</div>';});
-  b+='<span class="bscale">'+(ri===0?"1·2·4":"")+"</span>";
  });
- b+="<span></span>"+BCOLBONUS.map(bonusIcon).join("")+'<span class="bscale">→56</span></div>';
+ BCOLBONUS.forEach(function(x){b+=bonusIcon(x);});
+ b+="<span></span></div></div>";
  return '<div class="sheet" aria-label="'+esc(seatName(seat))+'計分紙">'
-  +col("purple","紫",PURPLEBONUS,purpleCells)
-  +col("orange","橘",ORANGEBONUS,orangeCells)
-  +col("green","綠",GREENBONUS,greenCells)
-  +'<div class="sheet-right">'+y+b+"</div></div>";
+  +'<div class="sheet-top">'+y+b+"</div>"
+  +row("green",GREENBONUS,greenCells)
+  +row("orange",ORANGEBONUS,orangeCells)
+  +row("purple",PURPLEBONUS,purpleCells)
+  +"</div>";
 }
 function dieHtml(c,onclick,dim){
  var v=H.G.dice[c];
@@ -746,15 +760,17 @@ function gameHtml(){
    +(C.isHost&&!C.solo&&s&&!s.isBot&&i!==H.hostSeat?'<button onclick="uiKick('+i+')">踢出</button>':"");}
  h+="</div>";
  h+='<div class="slate"><div class="sheet-title">'+esc(seatName(C.viewSeat))+' 的計分紙'+(C.viewSeat===me?"":"（點上方玩家切換）")+"</div>"
-  +sheetHtml(C.viewSeat)
-  +'<div class="tray"><div class="tray-box"><div class="tray-label">可選骰子</div><div class="dice-row">'
+  +'<div class="board-wrap">'+sheetHtml(C.viewSeat)
+  +'<div class="side-tray">'
+  +(G.stage==="roll"&&G.active===me?'<button class="primary bigbtn" style="margin:0" onclick="doAction({t:\'roll\'})">🎲 擲骰</button>':"")
+  +'<div class="tray-box"><div class="tray-label">可選骰子</div><div class="dice-row">'
   +(G.stage==="pick"&&G.active===me?G.avail.map(function(c){return dieHtml(c,"doAction({t:'pick',color:'"+c+"'})");}).join("")
     :G.avail.map(function(c){return dieHtml(c,null);}).join("")||'<span class="sub">—</span>')
   +'</div></div><div class="platter"><div class="tray-label">銀盤</div><div class="dice-row">'
   +(G.platter.map(function(c){return dieHtml(c,null);}).join("")||'<span class="sub">空</span>')
   +'</div></div><div class="tray-box"><div class="tray-label">'+esc(seatName(G.active))+' 已選</div><div class="dice-row">'
   +(G.kept.map(function(c){return dieHtml(c,null);}).join("")||'<span class="sub">—</span>')
-  +"</div></div></div></div>";
+  +"</div></div></div></div></div>";
  h+='<div class="below"><div class="prompt">'+taskPromptHtml()
   +'<div class="log">'+G.log.slice().reverse().map(function(l){return "<div>"+esc(l)+"</div>";}).join("")+"</div></div>"
   +'<div class="card"><h2>玩家聊天室</h2><div class="chat-list" id="chatList">'
@@ -840,7 +856,7 @@ html.cv-reduced *,html.cv-reduced *::before,html.cv-reduced *::after{animation:n
 <script>
 /* cover-restyle-v1 */
 (function(){
-var CFG={"slug": "jue-ding-cong-ming", "title": "絕頂聰明", "sub": "彩色骰子連鎖計分 · 2～4 人 · 免帳號，房間碼加入", "scene": "<svg viewBox=\"0 0 1000 800\" preserveAspectRatio=\"xMidYMid slice\"><defs><linearGradient id=\"sl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3a3f46\"/><stop offset=\".5\" stop-color=\"#22252a\"/><stop offset=\"1\" stop-color=\"#31363d\"/></linearGradient></defs><rect width=\"1000\" height=\"800\" fill=\"url(#sl)\"/><path d=\"M0 620 L420 300 L1000 520 L1000 800 L0 800Z\" fill=\"#1c1f24\" opacity=\".65\"/><path d=\"M0 180 L520 0 L1000 240 L1000 0 L0 0Z\" fill=\"#454c55\" opacity=\".5\"/><g font-size=\"120\" font-weight=\"900\" text-anchor=\"middle\"><rect x=\"120\" y=\"430\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#f5c542\"/><text x=\"195\" y=\"545\" fill=\"#222\">5</text><rect x=\"330\" y=\"500\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#7b3fd4\"/><text x=\"405\" y=\"615\" fill=\"#fff\">6</text><rect x=\"540\" y=\"430\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#37b56a\"/><text x=\"615\" y=\"545\" fill=\"#fff\">4</text><rect x=\"730\" y=\"510\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#2f7fd0\"/><text x=\"805\" y=\"625\" fill=\"#fff\">3</text></g><ellipse cx=\"500\" cy=\"730\" rx=\"300\" ry=\"42\" fill=\"#b9bec6\" opacity=\".85\"/><text x=\"500\" y=\"745\" font-size=\"44\" text-anchor=\"middle\">🦊</text></svg>", "guide": "<h3>🏆 怎樣獲勝</h3><p>五個顏色區各自計分，再加狐狸分（每隻狐狸等於你最低分的區），總分最高獲勝。</p><h3>🎲 選骰子</h3><p>行動玩家擲六顆骰選一顆劃記，比它小的骰子放上銀盤給別人，其餘重擲，最多選三顆。其他玩家再從銀盤各選一顆。</p><h3>🎨 五個區</h3><p>黃：劃相同點數，整行拿星星分。藍：劃藍＋白合計。綠：由上而下點數要夠大。橘：填點數有加倍格。紫：填的點數要越來越大，6 之後可重來。白骰是任意色。</p><h3>🦊 獎勵連鎖</h3><p>填到獎勵格立即拿：劃 ✕、填數字、重擲、+1 額外骰、狐狸。連鎖觸發一起拿。</p>"};
+var CFG={"slug": "jue-ding-cong-ming", "title": "絕頂聰明", "sub": "彩色骰子連鎖計分 · 2～4 人 · 免帳號，房間碼加入", "scene": "<svg viewBox=\"0 0 1000 800\" preserveAspectRatio=\"xMidYMid slice\"><defs><linearGradient id=\"sl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3a3f46\"/><stop offset=\".5\" stop-color=\"#22252a\"/><stop offset=\"1\" stop-color=\"#31363d\"/></linearGradient></defs><rect width=\"1000\" height=\"800\" fill=\"url(#sl)\"/><path d=\"M0 620 L420 300 L1000 520 L1000 800 L0 800Z\" fill=\"#1c1f24\" opacity=\".65\"/><path d=\"M0 180 L520 0 L1000 240 L1000 0 L0 0Z\" fill=\"#454c55\" opacity=\".5\"/><g font-size=\"120\" font-weight=\"900\" text-anchor=\"middle\"><rect x=\"120\" y=\"430\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#f5c542\"/><text x=\"195\" y=\"545\" fill=\"#222\">5</text><rect x=\"330\" y=\"500\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#7b3fd4\"/><text x=\"405\" y=\"615\" fill=\"#fff\">6</text><rect x=\"540\" y=\"430\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#37b56a\"/><text x=\"615\" y=\"545\" fill=\"#fff\">4</text><rect x=\"730\" y=\"510\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#2f7fd0\"/><text x=\"805\" y=\"625\" fill=\"#fff\">3</text></g><ellipse cx=\"500\" cy=\"730\" rx=\"300\" ry=\"42\" fill=\"#b9bec6\" opacity=\".85\"/><text x=\"500\" y=\"745\" font-size=\"44\" text-anchor=\"middle\">🦊</text></svg>", "guide": "<h3>🏆 怎樣獲勝</h3><p>五個顏色區各自計分，再加狐狸分（每隻狐狸等於你最低分的區），總分最高獲勝。</p><h3>🎲 選骰子</h3><p>行動玩家擲六顆骰選一顆劃記，比它小的骰子放上銀盤給別人，其餘重擲，最多選三顆。其他玩家再從銀盤各選一顆。</p><h3>🎨 五個區</h3><p>黃：劃相同點數，整欄拿下方星星分、整列拿右邊獎勵、對角線拿 +1。藍：劃藍＋白合計。綠：由左到右點數要夠大。橘：填點數有加倍格。紫：填的點數要越來越大，6 之後可重來。白骰是任意色。</p><h3>🦊 獎勵連鎖</h3><p>填到獎勵格立即拿：劃 ✕、填數字、重擲、+1 額外骰、狐狸。連鎖觸發一起拿。</p>"};
 var KEY="cover-settings-"+CFG.slug;
 var S={sound:true,volume:80,reduced:false};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(typeof p.sound==="boolean")S.sound=p.sound;if(typeof p.volume==="number")S.volume=Math.max(0,Math.min(100,p.volume));if(typeof p.reduced==="boolean")S.reduced=p.reduced;}}catch(e){}
