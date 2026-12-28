@@ -568,7 +568,7 @@ function abortGame(){if(!confirm("確定要中止這局嗎？"))return;
   C.screen=C.solo?"home":"room";if(C.solo){H=null;C.isHost=false;}
   broadcastAll();render();checkReady();}
 }
-function leaveAll(){C.leaving=true;cleanupPeer();H=null;C.isHost=false;C.solo=false;C.screen="home";C.busy="";C.room=null;render();}
+function leaveAll(){C.leaving=true;joinGen++;clearTimeout(joinRetryTimer);clearRestore();cleanupPeer();H=null;C.isHost=false;C.solo=false;C.screen="home";C.busy="";C.room=null;render();}
 function playAgain(){if(C.solo){quickSolo();return;}
  if(C.isHost&&H){H.started=false;H.G=null;H.seats=H.seats.map(function(s){if(s&&s.isBot)return null;if(s)s.ready=false;return s;});
   C.screen="room";broadcastAll();render();checkReady();}}
@@ -624,7 +624,7 @@ function rulesHtml(){return '<details class="rules"><summary>完整規則</summa
  +'<li><b>白骰</b>：任意色，可劃黃／綠／橘／紫任一區，或當藍骰用藍＋白合計劃藍區。</li>'
  +'<li><b>勝負</b>：五區分數＋狐狸分，最高者勝；同分比單區最高分。</li>'
  +'<li><b>機器人</b>：難度簡單／中等／困難／專家，速度超慢／慢／中／快，只看公開的骰子與計分紙。</li>'
- +'<li><b>網頁版說明</b>：計分紙照實體照片校正獎勵位置與數字，橫式版面原創重繪（左上黃、右上藍，下方綠／橘／紫橫列，右側銀盤與骰子，深色石板底）；黃區右下 +1 為對角線獎勵。朋友用房間碼加入、免帳號，房主頁面保持開啟；切背景回前景自動重連同一房間碼，手機凍結頁面時背景連線無法保證。</li>'
+ +'<li><b>網頁版說明</b>：計分紙照實體照片校正獎勵位置與數字，橫式版面原創重繪（左上黃、右上藍，下方綠／橘／紫橫列，右側銀盤與骰子，深色石板底）；黃區右下 +1 為對角線獎勵。朋友用房間碼加入、免帳號，房主頁面保持開啟；重新整理會留在原房間／遊戲（房主重新整理後朋友會自動接回）、切背景回前景自動重連同一房間碼，手機凍結頁面時背景連線無法保證。</li>'
  +'</ul></details>';}
 function homeHtml(){
  return '<div class="hero"><h1>絕頂聰明</h1><p>六顆彩色骰子，選得巧才能連鎖拿獎勵；你不要的小點數骰子會上銀盤，變成別人的機會。2～4 人，朋友用房間碼加入，免帳號。</p></div>'
@@ -840,7 +840,7 @@ function render(){
  var activeId=document.activeElement&&document.activeElement.id;
  var selStart=null;try{selStart=document.activeElement.selectionStart;}catch(e){}
  var scrollY=window.scrollY;
- app.innerHTML=C.screen==="home"?homeHtml():C.screen==="room"?roomHtml():gameHtml();
+ app.innerHTML=C.screen==="home"?homeHtml():C.screen==="room"?roomHtml():C.screen==="restore"?restoreHtml():gameHtml();
  window.scrollTo(0,scrollY);
  if(activeId==="chatInput"||activeId==="noteInput"||activeId==="nameInput"||activeId==="codeInput"){
   var el=document.getElementById(activeId);
@@ -854,8 +854,60 @@ function wakeSync(){
 document.addEventListener("visibilitychange",function(){if(!document.hidden)wakeSync();});
 window.addEventListener("pageshow",wakeSync);window.addEventListener("focus",wakeSync);window.addEventListener("online",wakeSync);
 setInterval(wakeSync,5000);
+/* refresh-restore-v1: 重新整理留在原房間/遊戲，不跳回創房首頁 */
+var RESTORE_KEY=PEER_PREFIX+"refresh-restore-v1";
+var restoring=false;
+function clearRestore(){try{sessionStorage.removeItem(RESTORE_KEY);}catch(e){}}
+function saveRestore(){
+ if(restoring)return;
+ try{
+  if(C.screen==="home"){clearRestore();return;}
+  if(C.leaving||!C.code)return;
+  var data={v:1,ts:Date.now(),screen:C.screen,name:C.name,code:C.code,mySeat:C.mySeat,
+   isHost:!!C.isHost,solo:!!C.solo,hostSeat:C.hostSeat,home:C.home,chat:C.chat,
+   freeNote:C.freeNote,marks:C.marks,seenGameId:C.seenGameId,viewSeat:C.viewSeat};
+  if(C.isHost&&H){data.H=JSON.parse(JSON.stringify(H));data.H.countdown=0;
+   data.H.seats=data.H.seats.map(function(s){if(s)s.peerId=null;return s;});}
+  sessionStorage.setItem(RESTORE_KEY,JSON.stringify(data));
+ }catch(e){}
+}
+function restoreHtml(){
+ return '<div class="card"><h2>重新連線中…</h2><p class="sub">正在接回房間 '+esc(C.code)+'，不用重新創房。房主頁面要保持開啟。</p>'
+ +'<button class="bigbtn" onclick="leaveAll()">離開，回到首頁</button></div>';
+}
+function tryRestore(){
+ var raw=null;try{raw=sessionStorage.getItem(RESTORE_KEY);}catch(e){}
+ if(!raw)return false;
+ var d=null;try{d=JSON.parse(raw);}catch(e){}
+ if(!d||!d.code||!d.name){clearRestore();return false;}
+ try{var q=new URLSearchParams(location.search);var room=q.get("room");
+  if(room&&room.toUpperCase()!==String(d.code).toUpperCase())return false;}catch(e){}
+ C.name=d.name;C.nameDraft=d.name;C.code=d.code;C.codeDraft=d.solo?"":d.code;
+ C.mySeat=d.mySeat||0;C.hostSeat=d.hostSeat||0;if(d.home)C.home=d.home;
+ C.chat=d.chat||[];C.freeNote=d.freeNote||"";C.marks=d.marks||{};
+ C.seenGameId=d.seenGameId||null;C.viewSeat=(d.viewSeat==null?null:d.viewSeat);
+ C.leaving=false;C.error="";C.busy="";
+ if(d.isHost&&d.H){
+  H=d.H;H.countdown=0;C.isHost=true;C.solo=!!d.solo;
+  var guestAway=false;
+  H.seats.forEach(function(s,i){if(!s)return;s.peerId=null;
+   if(i!==H.hostSeat&&!s.isBot){s.connected=false;if(H.started){s.awayBot=true;guestAway=true;}}});
+  C.screen=H.started?"game":"room";C.room=roomView();
+  if(!C.solo&&typeof Peer!=="undefined")reopenHostPeer(C.code);
+  setTimeout(function(){if(!C.isHost||!H)return;checkReady();scheduleBot();render();},guestAway?5000:600);
+  return true;
+ }
+ if(d.solo){clearRestore();return false;}
+ C.isHost=false;C.solo=false;C.screen="restore";restoring=true;
+ setTimeout(function(){restoring=false;if(!C.leaving&&C.screen==="restore")joinRoom(true);},50);
+ return true;
+}
+setInterval(saveRestore,800);
+window.addEventListener("pagehide",saveRestore);
+window.addEventListener("beforeunload",saveRestore);
 (function init(){
  try{var q=new URLSearchParams(location.search);var room=q.get("room");if(room)C.codeDraft=room.toUpperCase();}catch(e){}
+ tryRestore();
  render();
 })();
 </script>
