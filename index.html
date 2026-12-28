@@ -116,6 +116,16 @@ html[data-theme="light"] .slate{background:linear-gradient(135deg,#565d66,#33383
 .die:disabled{opacity:1}
 @media(max-width:700px){.board-wrap{grid-template-columns:1fr}.side-tray{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.side-tray .bigbtn{grid-column:1/-1}.platter{width:190px;height:130px}}
 @media(max-width:640px){.wrap{padding:10px 6px 32px}.slate{padding:7px}.sheet{gap:6px}.sheet-top{gap:6px}.sgrid{padding:6px}.ygrid,.bgrid{grid-template-columns:repeat(4,1fr) 23px;gap:3px}.sgrid .scell{min-height:36px;font-size:15px}.sgrid .bon{width:20px;height:20px;font-size:11px}.ystar{width:26px;height:26px;font-size:11px}.bscale-row .bs b{font-size:8px}.bscale-row .bs i{font-size:9px}.dicepair{font-size:10px!important}.srow{grid-template-columns:22px repeat(11,1fr);gap:3px;padding:6px 6px 13px}.srow.green{padding-top:20px}.srow-head{min-height:34px;font-size:14px;border-radius:7px}.srow .scell{min-height:34px;font-size:12px;border-radius:6px;padding:1px}.scell .req{font-size:11px}.scell .lt{left:1px;font-size:10px}.xmark{font-size:16px}.srow .bon{width:17px;height:17px;font-size:9px;bottom:-10px}.green-star{width:19px;height:19px;font-size:9px;top:-17px}.side-tray{grid-template-columns:1fr auto 1fr;gap:6px}.tray-box{padding:5px}.tray-label{font-size:11px}.platter{width:132px;height:98px;padding:6px}.die{width:36px;height:36px;font-size:10px;border-radius:9px}.die b{font-size:16px}.dice-row{gap:4px}.prompt .die{width:46px;height:46px}}
+
+/* reward icon badges like reference screenshot */
+.bon{border:2px solid #fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45);font-style:italic;letter-spacing:-.5px;line-height:1}
+.bon.dark{background:linear-gradient(145deg,#333,#050505);color:#fff}
+.bon.fox{background:transparent;border:none;box-shadow:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.bon svg{width:100%;height:100%;display:block}
+.bon.inline{position:static;transform:none;display:inline-flex;vertical-align:-5px;margin:0 2px;width:20px;height:20px;font-size:10px;flex:none}
+.bonslot{height:25px;position:relative}
+.bonslot .bon{left:50%;top:50%;transform:translate(-50%,-50%)}
+@media(max-width:640px){.bonslot{height:21px}.bon.inline{width:18px;height:18px}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 var COLORS=["yellow","blue","green","orange","purple","white"];
@@ -593,7 +603,7 @@ function toggleReady(){var s=H.seats[C.mySeat];if(!s)return;var v=!s.ready;
  else if(C.conn){try{C.conn.send({t:"ready",ready:v});}catch(e){}}}
 function rulesHtml(){return '<details class="rules"><summary>完整規則</summary><ul>'
  +'<li><b>人數與輪數</b>：2～4 人（原作 1～4 人，網頁版至少 2 人，可用機器人補位）。4 人玩 4 輪、3 人 5 輪、2 人 6 輪；每輪每人各當一次行動玩家。</li>'
- +'<li><b>輪開始獎勵</b>：第 1、3 輪全員重擲 ×1；第 2 輪全員 +1 額外骰 ×1；第 4 輪每人選 ⬛✕（黃／藍／綠任一格劃 ✕）或 ⬛6（橘／紫填 6）。</li>'
+ +'<li><b>輪開始獎勵</b>：第 1、3 輪全員重擲 ×1；第 2 輪全員 +1 額外骰 ×1；第 4 輪每人選黑底 ✕ 圖示（黃／藍／綠任一格劃 ✕）或黑底 6 圖示（橘／紫填 6）。</li>'
  +'<li><b>行動玩家</b>：擲六顆骰（黃藍綠橘紫白），選一顆劃記；比選的點數小的骰子放到銀盤，其餘重擲再選，最多選 3 顆。選高點數會把很多骰子送上銀盤。重擲獎勵可重擲當次全部可選骰子。</li>'
  +'<li><b>其他玩家</b>：行動玩家結束後，每位其他玩家從銀盤選一顆劃記，同一顆可被多人選；若銀盤骰子都用不上，可改選行動玩家已選的骰子。</li>'
  +'<li><b>+1 額外骰</b>：回合最後可用，可再選任意一顆骰子劃記（同一回合每顆骰子限用 +1 選一次，可用多個 +1）。</li>'
@@ -645,13 +655,21 @@ function roomHtml(){
  else h+='<div class="card" style="margin-top:12px"><h2>房間設定</h2>'+settingsHtml("setHost",room.settings,false)+'</div>';
  return h+rulesHtml();
 }
-function bonusIcon(b){
- if(b==="fox")return '<span class="bon fox" title="狐狸">🦊</span>';
- if(b==="reroll")return '<span class="bon dark" title="重擲">↻</span>';
- if(b==="plus")return '<span class="bon dark" title="+1額外骰">+1</span>';
- if(/X$/.test(b)){var a=b.replace("X","");return '<span class="bon" style="background:'+CHEX[a]+'" title="'+CNAME[a]+' X">✕</span>';}
+function bonusIcon(b,inline){
+ var ic=inline?" inline":"";
+ if(b==="fox")return '<span class="bon fox'+ic+'" title="狐狸" aria-label="狐狸獎勵"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M4 2 L15 11 L20 7 L25 11 L36 2 L33 20 L20 34 L7 20Z" fill="#e23b2e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="18" r="2" fill="#fff"/><circle cx="26" cy="18" r="2" fill="#fff"/><path d="M16 26 Q20 23 24 26" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>';
+ if(b==="reroll")return '<span class="bon dark'+ic+'" title="重擲" aria-label="重擲獎勵"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a7.5 7.5 0 1 0 1 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M20 3v6h-6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+ if(b==="plus")return '<span class="bon dark'+ic+'" title="+1額外骰" aria-label="+1獎勵">+1</span>';
+ if(b==="return")return '<span class="bon dark'+ic+'" title="取回" aria-label="取回獎勵"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 9.5-2.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="5" y="11" width="14" height="9" rx="2" fill="#fff"/><circle cx="12" cy="15.5" r="2" fill="#161616"/></svg></span>';
+ if(b==="anynum")return '<span class="bon dark'+ic+'" title="任意數道具" aria-label="任意數獎勵"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#fff"/><text x="12" y="17.5" font-size="14" font-weight="900" font-style="italic" text-anchor="middle" fill="#161616">?</text></svg></span>';
+ if(b==="question")return '<span class="bon dark'+ic+'" title="?獎勵" aria-label="?獎勵">?</span>';
+ function fg(a){return (a==="yellow"||a==="pink"||a==="green"||a==="turq"||a==="silver"||a==="white")?"#222":"#fff";}
+ if(/^q/.test(b)){var qa=b.slice(1);return '<span class="bon'+ic+'" style="background:'+CHEX[qa]+';color:'+fg(qa)+'" title="'+CNAME[qa]+'?" aria-label="'+CNAME[qa]+'?獎勵">?</span>';}
+ if(b==="blackX")return '<span class="bon dark'+ic+'" title="任一區劃✕" aria-label="✕獎勵">✕</span>';
+ if(b==="black6")return '<span class="bon dark'+ic+'" title="填6" aria-label="6獎勵">6</span>';
+ if(/X$/.test(b)){var a=b.replace("X","");return '<span class="bon'+ic+'" style="background:'+CHEX[a]+';color:'+fg(a)+'" title="'+CNAME[a]+'✕" aria-label="'+CNAME[a]+'✕獎勵">✕</span>';}
  var area=b.replace(/[0-9]/g,""),num=b.replace(/[^0-9]/g,"");
- return '<span class="bon" style="background:'+CHEX[area]+'" title="'+CNAME[area]+" "+num+'">'+num+'</span>';}
+ return '<span class="bon'+ic+'" style="background:'+CHEX[area]+';color:'+fg(area)+'" title="'+CNAME[area]+num+'" aria-label="'+CNAME[area]+num+'獎勵">'+num+'</span>';}
 function sheetHtml(seat){
  var G=H.G,sh=G.sheets[seat];
  function row(area,bonuses,cells){
@@ -701,7 +719,7 @@ function taskPromptHtml(){
  if(G.stage==="pick"){
   if(G.active===me){
    var h='<div class="pt">選一顆骰子（第 '+(G.pick+1)+'/3 選）</div><p class="sub">比選的點數小的骰子會放到銀盤給其他玩家。藍區看藍+白合計 '+(blueSum())+'。</p>';
-   if(G.sheets[me].reroll>0)h+='<button class="pillbtn" onclick="doAction({t:\'reroll\'})">↻ 使用重擲（剩 '+G.sheets[me].reroll+'）</button>';
+   if(G.sheets[me].reroll>0)h+='<button class="pillbtn" onclick="doAction({t:\'reroll\'})">'+bonusIcon('reroll',1)+' 使用重擲（剩 '+G.sheets[me].reroll+'）</button>';
    return h;}
   return '<div class="pt">'+esc(seatName(G.active))+' 正在選骰子…</div>';}
  var t=G.task;
@@ -718,13 +736,13 @@ function taskPromptHtml(){
    if(area==="green"){if(sh.green<11)xo.push("綠區劃下一格（≥"+GREENREQ[sh.green]+"）");}
    else if(area==="yellow")YGRID.forEach(function(r,ri){r.forEach(function(v,ci){if(v&&!sh.yellow[ri][ci])xo.push("黃區劃 "+v+"（第"+(ri+1)+"行）");});});
    else if(area==="blue")BGRID.forEach(function(r,ri){r.forEach(function(v,ci){if(v&&!sh.blue[ri][ci])xo.push("藍區劃 "+v);});});});
-  h='<div class="pt">X 獎勵：選一格劃 ✕</div>';
+  h='<div class="pt">'+bonusIcon((t.colors&&t.colors[0]?t.colors[0]+'X':'blackX'),1)+' 獎勵：選一格劃 ✕</div>';
   if(!xo.length)h+='<button class="pillbtn primary" onclick="doAction({t:\'mark\',idx:-1})">無處可劃，確定</button>';
   else xo.forEach(function(l,i){h+='<button class="pillbtn primary" onclick="doAction({t:\'mark\',idx:'+i+'})">'+l+"</button>";});
  }else if(t.type==="black"){
   h='<div class="pt">第 4 輪獎勵：二選一</div>'
-   +'<button class="pillbtn primary" onclick="doAction({t:\'black\',choice:\'x\'})">⬛✕ 黃／藍／綠任一格劃 ✕</button>'
-   +'<button class="pillbtn primary" onclick="doAction({t:\'black\',choice:\'six\'})">⬛6 橘／紫填 6</button>';
+   +'<button class="pillbtn primary" onclick="doAction({t:\'black\',choice:\'x\'})">'+bonusIcon('blackX',1)+' 黃／藍／綠任一格劃 ✕</button>'
+   +'<button class="pillbtn primary" onclick="doAction({t:\'black\',choice:\'six\'})">'+bonusIcon('black6',1)+' 橘／紫填 6</button>';
  }else if(t.type==="six"){
   h='<div class="pt">把 6 填到哪一區？</div>'
    +'<button class="pillbtn primary" '+(canMark(sh,"orange",6,0)?"":"disabled")+' onclick="doAction({t:\'six\',area:\'orange\'})">橘區填 6</button>'
@@ -756,7 +774,7 @@ function gameHtml(){
  for(var i=0;i<G.pc;i++){var s=H.seats[i],sc=sheetScores(G.sheets[i]);
   h+='<button class="pcard'+(G.active===i&&!G.over?" turn":"")+(i===me?" me":"")+'" onclick="C.viewSeat='+i+';render()">'
    +'<span class="pname">'+esc(s?s.name:"")+(i===me?"（我）":"")+"</span>"
-   +'<span class="pstats">目前 '+sc.total+" 分 · 🦊"+G.sheets[i].fox+" ↻"+G.sheets[i].reroll+" +1×"+G.sheets[i].plus+(s&&s.isBot?" · 機器人":"")+(s&&!s.connected?" · 斷線":"")+"</span></button>"
+   +'<span class="pstats">目前 '+sc.total+" 分 · "+bonusIcon("fox",1)+G.sheets[i].fox+" "+bonusIcon("reroll",1)+G.sheets[i].reroll+" "+bonusIcon("plus",1)+"×"+G.sheets[i].plus+(s&&s.isBot?" · 機器人":"")+(s&&!s.connected?" · 斷線":"")+"</span></button>"
    +(C.isHost&&!C.solo&&s&&!s.isBot&&i!==H.hostSeat?'<button onclick="uiKick('+i+')">踢出</button>':"");}
  h+="</div>";
  h+='<div class="slate"><div class="sheet-title">'+esc(seatName(C.viewSeat))+' 的計分紙'+(C.viewSeat===me?"":"（點上方玩家切換）")+"</div>"
